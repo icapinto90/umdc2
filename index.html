@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Listen</title>
+  <link rel="preload" href="/fonts/Condor-Medium.otf" as="font" type="font/otf" crossorigin>
+  <script type="module" src="/src/site/main.js"></script>
+</head>
+<body>
+  <div class="mist" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="hero">
+    <h1 class="logo-wrap">
+      <img class="logo" src="/umdc-logo.png" alt="UMDC – Un monde de chalance" draggable="false">
+    </h1>
+  </header>
+
+  <!-- Le contenu ci-dessous est celui par défaut : la page le remplace par celui du back-office (/api/site). -->
+  <main class="stage" id="stage">
+    <section class="block" id="listen-block">
+      <svg class="paths" aria-hidden="true"></svg>
+      <button class="toggle" id="listen" type="button" aria-expanded="false" aria-controls="listen-drawer">Listen</button>
+      <div class="drawer" id="listen-drawer" inert>
+        <div class="drawer-inner">
+          <ul class="links" id="links">
+            <li><a class="link reveal" href="https://open.spotify.com/" target="_blank" rel="noopener"><sup>1.</sup>Spotify</a></li>
+            <li><a class="link reveal" href="https://music.apple.com/" target="_blank" rel="noopener"><sup>2.</sup>Apple Music</a></li>
+            <li><a class="link reveal" href="https://www.deezer.com/" target="_blank" rel="noopener"><sup>3.</sup>Deezer</a></li>
+            <li><a class="link reveal" href="https://music.youtube.com/" target="_blank" rel="noopener"><sup>4.</sup>YouTube Music</a></li>
+            <li><a class="link reveal" href="https://tidal.com/" target="_blank" rel="noopener"><sup>5.</sup>Tidal</a></li>
+            <li><a class="link reveal" href="https://music.amazon.com/" target="_blank" rel="noopener"><sup>6.</sup>Amazon Music</a></li>
+            <li><a class="link reveal" href="https://www.qobuz.com/" target="_blank" rel="noopener"><sup>7.</sup>Qobuz</a></li>
+            <li><a class="link reveal" href="https://bandcamp.com/" target="_blank" rel="noopener"><sup>8.</sup>Bandcamp</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="join-block">
+      <svg class="paths" aria-hidden="true"></svg>
+      <button class="toggle" id="join" type="button" aria-expanded="false" aria-controls="join-drawer">Join</button>
+      <div class="drawer" id="join-drawer" inert>
+        <div class="drawer-inner">
+          <form class="join" id="join-form" novalidate>
+            <div class="phone-row" id="phone-row">
+              <label class="country reveal">
+                <span class="country-shown" id="country-shown" aria-hidden="true">CH +41</span>
+                <select id="country" name="country" aria-label="Pays"><option value="CH">Suisse (+41)</option></select>
+              </label>
+              <input class="phone reveal" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"
+                     aria-label="Ton numéro de portable" aria-describedby="join-error">
+              <button class="send reveal" id="send" type="submit">OK</button>
+            </div>
+            <label class="consent reveal">
+              <input type="checkbox" id="consent" name="consent">
+              <span class="box" aria-hidden="true"></span>
+              <span class="consent-text" id="consent-text">J'accepte de recevoir les nouvelles d'UMDC par SMS. Mon numéro n'est ni vendu ni partagé ; désinscription à tout moment en répondant STOP.</span>
+            </label>
+            <p class="error" id="join-error" role="alert"></p>
+            <!-- Pot de miel : invisible pour les gens, rempli par les robots. -->
+            <div class="hp" aria-hidden="true"><label for="website">Site web</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          </form>
+          <p class="done" id="join-done" role="status" hidden><span>Merci, à très vite</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
